@@ -1,0 +1,33 @@
+云音导出 · NCM 转 FLAC
+
+在 Windows 上使用
+
+1. 完整解压便携包，双击「云音导出.exe」。请让 tools 文件夹与主程序保持在同一目录。
+2. 点击「添加 NCM 文件」，或将一个或多个 .ncm 文件拖入窗口。
+3. 确认输出目录，点击「开始导出」。默认保存到个人「音乐」目录中的「云音导出」文件夹。
+4. 点击「打开目录」查看结果。遇到同名文件时，新文件会自动加上 (2)、(3) 等后缀。
+
+默认将所有歌曲直接放入输出目录。勾选「按专辑分文件夹」后，本批次按 FLAC 的专辑标签存入子目录。缺少专辑名时使用「未知专辑」。专辑名包含 Windows 禁用字符或过长时，目录名会做替换并加上短标识，FLAC 内的专辑名仍保留原文。
+
+音质和文件内容
+
+• 程序将 NCM 中的歌名、歌手、专辑名分别写入 FLAC 的 TITLE、ARTIST、ALBUM 标签。合唱按原顺序为每位歌手写入一个 ARTIST。NCM 缺少某项时会保留输出音频中已有的对应标签。
+• 内嵌 FLAC 的音频帧原样保留。补写歌曲信息和专辑封面时仅更新元数据。导出前会用 FLAC 官方工具做完整解码校验。
+• 对支持的 PCM WAV，程序会使用 FLAC 无损编码并验证结果。
+• 内嵌 MP3 或 ADTS AAC 默认自动转为 FLAC，输出名只将原文件的扩展名改为 .flac。取消勾选有损转码选项可跳过这些音源。转码无法恢复有损压缩丢失的声音细节。
+• Windows 64 位便携包自带 FFmpeg 转码组件。请将 tools 文件夹与主程序一同保留。
+• 输出沿用原歌曲文件名。程序保留已有封面，缺少正面封面时会从 NCM 封面区取出 JPEG 或 PNG 原图，嵌入 FLAC。队列会显示每首歌的封面结果。
+• 旧版本导出的歌曲可从原 NCM 重新导出；输出目录已有同名 FLAC 时，新文件自动编号。
+
+批量处理
+
+一首歌曲失败时，队列会继续处理后面的歌曲。按「取消导出」会中止当前任务，已导出的文件保留。重新点击「开始导出」只处理本队列中尚未成功的项目。「清空队列」仅清除窗口列表。
+
+格式与组件
+
+NCM 格式实现参考 https://github.com/taurusxin/ncmdump/blob/master/src/ncmcrypt.cpp
+tools 下的 flac.exe、metaflac.exe 和 libFLAC.dll 来自 Xiph.Org 官方 Windows 发行包，版本 1.5.0。许可证随工具提供。
+发行包 https://downloads.xiph.org/releases/flac/flac-1.5.0-win.zip
+对应源代码 https://downloads.xiph.org/releases/flac/flac-1.5.0.tar.xz
+
+tools 下的 ffmpeg.exe 来自 Gyan 的 FFmpeg 8.1 Windows 64 位 full build。发行说明与许可证见 tools 下的 FFmpeg 文件。

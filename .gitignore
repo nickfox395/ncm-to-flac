@@ -1,0 +1,7 @@
+*.exe
+*.exe.config
+*.dll
+*.zip
+*.ncm
+*.flac
+/build/
